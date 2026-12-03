@@ -58,7 +58,7 @@ def panel(ax, by, batch, clip, title):
 
 def main():
     rows = json.load(open(os.path.join(PILOT, "results", "summary.json")))
-    by = {(r["variant"], r["units"], r["batch"]): r for r in rows}
+    by = {(r["variant"], r["units"], r["batch"]): r for r in rows if r.get("tag", "") == ""}   # main protocol only
     plt.rcParams.update({"font.size": 8, "font.family": "DejaVu Sans"})
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.0, 2.95), sharey=True, gridspec_kw={"width_ratios": [1.15, 1]})
     ys = panel(a1, by, 17, 1300, "One image: 17 tiles in one batch call")

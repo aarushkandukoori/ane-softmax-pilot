@@ -49,12 +49,20 @@ What the numbers say:
   those once per softmax for 17 tiles is 10.3 GB, about 30 GB/s over the measured 348 ms, close to the 24 GB/s the
   guide measures for a standalone activation op on the M5 (Table 9.1). This is an estimate, not a measurement.
 
+## Checks
+
+- **Where the wrong output comes from.** With every op on the CPU, both table versions gave the same wrong output
+  (cosine 0.78; the baseline on the CPU gives 0.992), while the uint16 version with its gathers on the engine was
+  right. That points to the gather when Core ML runs it on the CPU. Not traced further.
+- **One tile without the 2 s gaps** (back to back, 30 runs): baseline 52.6 ms, softmax on the GPU 66.3 ms, attention
+  core on the GPU 59.8 ms. The GPU versions are still slower for a single tile.
+
 ## Layout
 
 - `code/smolvlm_vision.py` the encoder in plain PyTorch, with each way of computing softmax
 - `code/export_variant.py` Core ML export (fp16; `--fp32 softmax|attention`; `--lut-index-dtype`)
 - `code/compute_plan.py` where Core ML places each op, from `MLComputePlan`
-- `code/bench_one.py`, `code/run_bench.sh` timing and output checks
+- `code/bench_one.py`, `code/run_bench.sh`, `code/run_checks.sh` timing and output checks
 - `code/summarize.py`, `code/make_figure.py` the table and the figure
 - `results/` every run (`runs/`), placements (`compute_plan/`), exports (`exports/`) and the summary
 
@@ -71,6 +79,7 @@ PY=.venv/bin/python bash code/run_exports.sh                     # Core ML expor
   smolvlm2_vision_512_lut smolvlm2_vision_512_lut-int32 smolvlm2_vision_512_softmax-fp32softmax \
   smolvlm2_vision_512_softmax-fp32attention --units CPU_AND_NE ALL
 PY=.venv/bin/python bash code/run_bench.sh
+PY=.venv/bin/python bash code/run_checks.sh                         # CPU-only and no-gap checks
 .venv/bin/python code/summarize.py && .venv/bin/python code/make_figure.py
 ```
 

@@ -45,10 +45,12 @@ def plan_info(variant, units):
 
 def main():
     rows = []
-    for f in sorted(glob.glob(os.path.join(PILOT, "results", "runs", "*.json"))):
+    files = sorted(glob.glob(os.path.join(PILOT, "results", "runs", "*.json")))
+    files += sorted(glob.glob(os.path.join(PILOT, "results", "runs_*", "*.json")))   # extra checks (tagged)
+    for f in files:
         r = json.load(open(f))
         variant = r["model"].replace(M, "")
-        row = {"variant": variant, "units": r["units"], "batch": r["batch"],
+        row = {"variant": variant, "units": r["units"], "batch": r["batch"], "tag": r.get("tag", ""),
                "label": LABELS.get((variant, r["units"]), ""),
                "mean_ms": 1000 * r["mean_s"], "std_ms": 1000 * r["std_s"], "median_ms": 1000 * r["median_s"],
                "min_ms": 1000 * r["min_s"], "max_ms": 1000 * r["max_s"], "n_runs": len(r["measured_s"]),
@@ -59,15 +61,16 @@ def main():
             row.update({"cos_vs_fp32": v["cosine"], "rel_l2_vs_fp32": v["rel_l2"], "max_abs_vs_fp32": v["max_abs_diff"]})
         row.update(plan_info(variant, r["units"]))
         rows.append(row)
-    base = {r["batch"]: r for r in rows if r["variant"] == "softmax" and r["units"] == "CPU_AND_NE"}
-    abl = {r["batch"]: r for r in rows if r["variant"] == "scale" and r["units"] == "CPU_AND_NE"}
+    # baseline and ablation of the same batch size and the same protocol (tag)
+    base = {(r["batch"], r["tag"]): r for r in rows if r["variant"] == "softmax" and r["units"] == "CPU_AND_NE"}
+    abl = {(r["batch"], r["tag"]): r for r in rows if r["variant"] == "scale" and r["units"] == "CPU_AND_NE"}
     for r in rows:
-        b = base.get(r["batch"])
+        b = base.get((r["batch"], r["tag"]))
         if b:
             r["change_vs_baseline_ms"] = r["mean_ms"] - b["mean_ms"]
             r["change_vs_baseline_pct"] = 100 * (r["mean_ms"] - b["mean_ms"]) / b["mean_ms"]
-            if r["batch"] in abl:
-                sm = b["mean_ms"] - abl[r["batch"]]["mean_ms"]
+            if (r["batch"], r["tag"]) in abl:
+                sm = b["mean_ms"] - abl[(r["batch"], r["tag"])]["mean_ms"]
                 r["softmax_cost_on_engine_ms"] = sm
                 r["change_as_pct_of_softmax_cost"] = 100 * (r["mean_ms"] - b["mean_ms"]) / sm
         # output vs the baseline's output (same input, same batch)
@@ -82,7 +85,7 @@ def main():
         for k in r:
             if k not in keys:
                 keys.append(k)
-    rows.sort(key=lambda r: (r["batch"], r["mean_ms"]))
+    rows.sort(key=lambda r: (r["tag"], r["batch"], r["mean_ms"]))
     with open(os.path.join(PILOT, "results", "summary.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=keys)
         w.writeheader()
@@ -90,7 +93,7 @@ def main():
     with open(os.path.join(PILOT, "results", "summary.json"), "w") as f:
         json.dump(rows, f, indent=2)
     for r in rows:
-        print(f"b{r['batch']:>2} {r['variant']:<24} {r['units']:<11} {r['mean_ms']:8.1f} +- {r['std_ms']:5.1f} ms"
+        print(f"{r['tag'] or 'main':<8} b{r['batch']:>2} {r['variant']:<24} {r['units']:<11} {r['mean_ms']:8.1f} +- {r['std_ms']:5.1f} ms"
               f"  {r.get('change_vs_baseline_pct', 0):+6.1f}%  relL2 {r.get('rel_l2_vs_fp32', float('nan')):.5f}"
               f"  NE/GPU/CPU {r.get('ops_NE', '-')}/{r.get('ops_GPU', '-')}/{r.get('ops_CPU', '-')}"
               f"  sw {r.get('device_switches', '-')}")
