@@ -1,4 +1,4 @@
-# Softmax on the Apple Neural Engine: a pilot of two ideas
+# Softmax on the Apple Neural Engine - a pilot of two ideas
 
 Softmax is a large part of attention time on mobile NPUs. This pilot tries two ideas for making it cheaper on the
 Apple Neural Engine (ANE), using only Apple's public tools (Core ML and coremltools 9.0):
@@ -8,12 +8,12 @@ Apple Neural Engine (ANE), using only Apple's public tools (Core ML and coremlto
 2. **Running softmax on the CPU or GPU** instead of the Neural Engine. On Apple chips the CPU, GPU and ANE share
    one memory pool.
 
-Model: the SmolVLM2-500M vision encoder (vision tower and connector, 98.2 M parameters, real weights, fp16).
-Machine: Apple M4 MacBook Pro, macOS 26.5.2. Timing follows Section 3.3 of Yang et al.
+Model - the SmolVLM2-500M vision encoder (vision tower and connector, 98.2 M parameters, real weights, fp16).
+Machine - Apple M4 MacBook Pro, macOS 26.5.2. Timing follows Section 3.3 of Yang et al.
 ([arXiv 2610.40039](https://arxiv.org/abs/2610.40039)): a fresh process per setting, 3 warm-up runs, then 10
 runs 2 s apart. One SmolVLM2 image is 17 tiles of 512x512, sent as one Core ML batch call.
 
-This is a pilot: one model, one laptop, one run of 10 timings per setting.
+This is a pilot with one model, one laptop and one run of 10 timings per setting.
 
 ![Encoder time for each way of computing softmax](figures/fig_softmax_options.png)
 
@@ -34,7 +34,7 @@ This is a pilot: one model, one laptop, one run of 10 timings per setting.
 Output error = relative L2 difference from the fp32 PyTorch output of the same encoder on the same input.
 Times are means of 10 runs (standard deviations are in `results/summary.csv`).
 
-What the numbers say:
+## What the numbers say
 
 - **The ANE already has a lookup table for the exponential.** Bryngelson's reverse-engineering guide
   ([arXiv 2606.22283](https://arxiv.org/abs/2606.22283), Sec. 3.5) finds that exp, exp2 and softmax run through the
@@ -104,7 +104,7 @@ The 17-tile runs that keep softmax or attention in fp32 off the engine reached a
 - A. Benazir, F. X. Lin. Benchmarking and Characterization of Large Language Model Inference on Apple Silicon.
   POMACS 2025, doi 10.1145/3771563.
 
-Model weights: [HuggingFaceTB/SmolVLM2-500M-Video-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct)
+Model weights - [HuggingFaceTB/SmolVLM2-500M-Video-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct)
 (Apache 2.0), commit 4cde9d2.
 
 Made by Aarush Kandukoori
