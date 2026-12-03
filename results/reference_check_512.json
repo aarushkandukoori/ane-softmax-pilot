@@ -1,0 +1,30 @@
+{
+  "size": 512,
+  "params": 98229504,
+  "out_shape": [
+    1,
+    64,
+    960
+  ],
+  "torch": "2.7.0",
+  "lut_steps_per_unit": 256,
+  "lut_size": 4096,
+  "reference_reproduced": {
+    "cosine": 0.9999999999999725,
+    "max_abs_diff": 0.0,
+    "rel_l2": 0.0
+  },
+  "fp32_torch_vs_real_softmax": {
+    "exp2": {
+      "cosine": 0.9999999999974636,
+      "max_abs_diff": 9.918212890625e-05,
+      "rel_l2": 2.241287234729913e-06
+    },
+    "lut": {
+      "cosine": 0.9999987332684823,
+      "max_abs_diff": 0.052623748779296875,
+      "rel_l2": 0.0015933153615361633
+    }
+  },
+  "peak_rss_mb": 982.3
+}

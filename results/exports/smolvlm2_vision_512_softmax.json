@@ -1,0 +1,33 @@
+{
+  "name": "smolvlm2_vision_512_softmax",
+  "size": 512,
+  "mode": "softmax",
+  "fp32": null,
+  "n_tokens": 1024,
+  "lut_steps_per_unit": null,
+  "lut_size": null,
+  "coremltools": "9.0",
+  "torch": "2.7.0",
+  "precision": "FLOAT16",
+  "deployment_target": "macOS15",
+  "convert_to": "mlprogram",
+  "seconds_total": 7.4,
+  "seconds_trace": 2.2,
+  "peak_rss_mb": 1939.7,
+  "mlpackage_mb": 196.6,
+  "mil_op_counts": {
+    "const": 431,
+    "linear": 73,
+    "reshape": 52,
+    "transpose": 51,
+    "add": 25,
+    "layer_norm": 25,
+    "matmul": 24,
+    "mul": 12,
+    "softmax": 12,
+    "gelu": 12,
+    "cast": 2,
+    "conv": 1
+  },
+  "fp32_compute_ops": {}
+}

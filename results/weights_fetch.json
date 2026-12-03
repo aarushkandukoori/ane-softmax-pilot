@@ -1,0 +1,36 @@
+{
+  "repo": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+  "revision": "4cde9d208e19519c36917aa170fffc7e381aa0ad",
+  "file": "model.safetensors",
+  "header_bytes": 61400,
+  "n_tensors_in_file": 489,
+  "n_tensors_fetched": 198,
+  "params_fetched": 98229504,
+  "params_vision_model": 86433024,
+  "params_connector": 11796480,
+  "bytes_fetched": 392918016,
+  "runs": [
+    {
+      "start": 189235200,
+      "end": 236421120,
+      "bytes": 47185920,
+      "n_tensors": 1
+    },
+    {
+      "start": 1684197120,
+      "end": 2029929216,
+      "bytes": 345732096,
+      "n_tensors": 197
+    }
+  ],
+  "seconds": 11.3,
+  "out": "weights/smolvlm2_500m_vision_connector_fp32.safetensors",
+  "config_files": {
+    "config.json": "hf-cache/hub/models--HuggingFaceTB--SmolVLM2-500M-Video-Instruct/snapshots/4cde9d208e19519c36917aa170fffc7e381aa0ad/config.json",
+    "preprocessor_config.json": "hf-cache/hub/models--HuggingFaceTB--SmolVLM2-500M-Video-Instruct/snapshots/4cde9d208e19519c36917aa170fffc7e381aa0ad/preprocessor_config.json",
+    "processor_config.json": "hf-cache/hub/models--HuggingFaceTB--SmolVLM2-500M-Video-Instruct/snapshots/4cde9d208e19519c36917aa170fffc7e381aa0ad/processor_config.json"
+  },
+  "dtypes": [
+    "F32"
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "n_ops_non_const": 337,
+  "ops_by_preferred_device": {
+    "NE": 217,
+    "GPU": 120
+  },
+  "ops_by_type_and_device": {
+    "ios18.add": {
+      "NE": 25
+    },
+    "ios18.cast": {
+      "NE": 2,
+      "GPU": 48
+    },
+    "ios18.conv": {
+      "NE": 1
+    },
+    "ios18.gelu": {
+      "NE": 12
+    },
+    "ios18.layer_norm": {
+      "NE": 25
+    },
+    "ios18.linear": {
+      "NE": 73
+    },
+    "ios18.matmul": {
+      "GPU": 24
+    },
+    "ios18.mul": {
+      "GPU": 12
+    },
+    "ios18.reshape": {
+      "NE": 52
+    },
+    "ios18.softmax": {
+      "GPU": 12
+    },
+    "ios18.transpose": {
+      "NE": 27,
+      "GPU": 24
+    }
+  },
+  "supported_devices_by_type": {
+    "ios18.add": [
+      "CPU|GPU|NE"
+    ],
+    "ios18.cast": [
+      "CPU|GPU",
+      "CPU|GPU|NE"
+    ],
+    "ios18.conv": [
+      "CPU|GPU|NE"
+    ],
+    "ios18.gelu": [
+      "CPU|GPU|NE"
+    ],
+    "ios18.layer_norm": [
+      "CPU|GPU|NE"
+    ],
+    "ios18.linear": [
+      "CPU|GPU|NE"
+    ],
+    "ios18.matmul": [
+      "CPU|GPU"
+    ],
+    "ios18.mul": [
+      "CPU|GPU"
+    ],
+    "ios18.reshape": [
+      "CPU|GPU|NE"
+    ],
+    "ios18.softmax": [
+      "CPU|GPU"
+    ],
+    "ios18.transpose": [
+      "CPU|GPU|NE"
+    ]
+  },
+  "device_switches_in_program_order": 24,
+  "est_cost_share_by_device": {
+    "NE": 0.39809086221488,
+    "GPU": 0.6019091377851205
+  },
+  "est_cost_share_by_type": {
+    "ios18.linear": 0.29286923413757054,
+    "ios18.matmul": 0.2499072455552165,
+    "ios18.softmax": 0.18183145983904114,
+    "ios18.mul": 0.11063602896023486,
+    "ios18.transpose": 0.045861763251911276,
+    "ios18.cast": 0.03485916703244981,
+    "ios18.reshape": 0.024623126017652635,
+    "ios18.add": 0.024022545324403125,
+    "ios18.gelu": 0.02272893157671355,
+    "ios18.layer_norm": 0.011837985196204973,
+    "ios18.conv": 0.0008225131086015937
+  },
+  "model": "smolvlm2_vision_512_softmax-fp32attention",
+  "units": "ALL",
+  "coremltools": "9.0",
+  "compute_devices": [
+    {
+      "type": "NE",
+      "total_core_count": 16
+    },
+    {
+      "type": "GPU"
+    },
+    {
+      "type": "CPU"
+    }
+  ],
+  "peak_rss_mb": 1974.4
+}

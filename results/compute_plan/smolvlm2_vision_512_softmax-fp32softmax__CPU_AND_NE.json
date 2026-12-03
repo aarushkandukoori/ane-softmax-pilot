@@ -1,0 +1,113 @@
+{
+  "n_ops_non_const": 313,
+  "ops_by_preferred_device": {
+    "NE": 277,
+    "CPU": 36
+  },
+  "ops_by_type_and_device": {
+    "ios18.add": {
+      "NE": 25
+    },
+    "ios18.cast": {
+      "NE": 2,
+      "CPU": 24
+    },
+    "ios18.conv": {
+      "NE": 1
+    },
+    "ios18.gelu": {
+      "NE": 12
+    },
+    "ios18.layer_norm": {
+      "NE": 25
+    },
+    "ios18.linear": {
+      "NE": 73
+    },
+    "ios18.matmul": {
+      "NE": 24
+    },
+    "ios18.mul": {
+      "NE": 12
+    },
+    "ios18.reshape": {
+      "NE": 52
+    },
+    "ios18.softmax": {
+      "CPU": 12
+    },
+    "ios18.transpose": {
+      "NE": 51
+    }
+  },
+  "supported_devices_by_type": {
+    "ios18.add": [
+      "CPU|NE"
+    ],
+    "ios18.cast": [
+      "CPU",
+      "CPU|NE"
+    ],
+    "ios18.conv": [
+      "CPU|NE"
+    ],
+    "ios18.gelu": [
+      "CPU|NE"
+    ],
+    "ios18.layer_norm": [
+      "CPU|NE"
+    ],
+    "ios18.linear": [
+      "CPU|NE"
+    ],
+    "ios18.matmul": [
+      "CPU|NE"
+    ],
+    "ios18.mul": [
+      "CPU|NE"
+    ],
+    "ios18.reshape": [
+      "CPU|NE"
+    ],
+    "ios18.softmax": [
+      "CPU"
+    ],
+    "ios18.transpose": [
+      "CPU|NE"
+    ]
+  },
+  "device_switches_in_program_order": 24,
+  "est_cost_share_by_device": {
+    "NE": 0.5220014671285289,
+    "CPU": 0.4779985328714715
+  },
+  "est_cost_share_by_type": {
+    "ios18.cast": 0.28747013357179846,
+    "ios18.linear": 0.25663153746861433,
+    "ios18.softmax": 0.19119941770713766,
+    "ios18.matmul": 0.08962471946660504,
+    "ios18.mul": 0.06763720499680108,
+    "ios18.transpose": 0.03379983165445307,
+    "ios18.reshape": 0.021576423709379334,
+    "ios18.add": 0.02105015488794965,
+    "ios18.gelu": 0.01991660432591222,
+    "ios18.layer_norm": 0.010373231419745943,
+    "ios18.conv": 0.0007207407916031348
+  },
+  "model": "smolvlm2_vision_512_softmax-fp32softmax",
+  "units": "CPU_AND_NE",
+  "coremltools": "9.0",
+  "compute_devices": [
+    {
+      "type": "NE",
+      "total_core_count": 16
+    },
+    {
+      "type": "GPU"
+    },
+    {
+      "type": "CPU"
+    }
+  ],
+  "peak_rss_mb": 1612.1
+}

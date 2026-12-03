@@ -1,0 +1,9 @@
+models/
+weights/
+hf-cache/
+logs/
+results/outputs/
+.venv/
+__pycache__/
+*.mlpackage
+*.npz

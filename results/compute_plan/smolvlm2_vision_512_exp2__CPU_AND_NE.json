@@ -1,0 +1,137 @@
+{
+  "n_ops_non_const": 337,
+  "ops_by_preferred_device": {
+    "NE": 337
+  },
+  "ops_by_type_and_device": {
+    "ios16.reduce_max": {
+      "NE": 12
+    },
+    "ios16.reduce_sum": {
+      "NE": 12
+    },
+    "ios18.add": {
+      "NE": 25
+    },
+    "ios18.cast": {
+      "NE": 2
+    },
+    "ios18.conv": {
+      "NE": 1
+    },
+    "ios18.exp2": {
+      "NE": 12
+    },
+    "ios18.gelu": {
+      "NE": 12
+    },
+    "ios18.layer_norm": {
+      "NE": 25
+    },
+    "ios18.linear": {
+      "NE": 73
+    },
+    "ios18.matmul": {
+      "NE": 24
+    },
+    "ios18.mul": {
+      "NE": 12
+    },
+    "ios18.real_div": {
+      "NE": 12
+    },
+    "ios18.reshape": {
+      "NE": 52
+    },
+    "ios18.sub": {
+      "NE": 12
+    },
+    "ios18.transpose": {
+      "NE": 51
+    }
+  },
+  "supported_devices_by_type": {
+    "ios16.reduce_max": [
+      "CPU|NE"
+    ],
+    "ios16.reduce_sum": [
+      "CPU|NE"
+    ],
+    "ios18.add": [
+      "CPU|NE"
+    ],
+    "ios18.cast": [
+      "CPU|NE"
+    ],
+    "ios18.conv": [
+      "CPU|NE"
+    ],
+    "ios18.exp2": [
+      "CPU|NE"
+    ],
+    "ios18.gelu": [
+      "CPU|NE"
+    ],
+    "ios18.layer_norm": [
+      "CPU|NE"
+    ],
+    "ios18.linear": [
+      "CPU|NE"
+    ],
+    "ios18.matmul": [
+      "CPU|NE"
+    ],
+    "ios18.mul": [
+      "CPU|NE"
+    ],
+    "ios18.real_div": [
+      "CPU|NE"
+    ],
+    "ios18.reshape": [
+      "CPU|NE"
+    ],
+    "ios18.sub": [
+      "CPU|NE"
+    ],
+    "ios18.transpose": [
+      "CPU|NE"
+    ]
+  },
+  "device_switches_in_program_order": 0,
+  "est_cost_share_by_device": {
+    "NE": 1.0000000000000007
+  },
+  "est_cost_share_by_type": {
+    "ios18.linear": 0.3047775642605898,
+    "ios18.matmul": 0.10643899797354868,
+    "ios18.sub": 0.0960911513293613,
+    "ios18.real_div": 0.09465864012491372,
+    "ios18.exp2": 0.09461244264315435,
+    "ios18.mul": 0.08032645868725434,
+    "ios16.reduce_max": 0.047352428202238284,
+    "ios16.reduce_sum": 0.047352428202238284,
+    "ios18.transpose": 0.04014093694669941,
+    "ios18.reshape": 0.025624324774983297,
+    "ios18.add": 0.024999323923085858,
+    "ios18.gelu": 0.02365311066078859,
+    "ios18.layer_norm": 0.012319328469160723,
+    "ios18.conv": 0.0008559572416344871,
+    "ios18.cast": 0.0007969065603488344
+  },
+  "model": "smolvlm2_vision_512_exp2",
+  "units": "CPU_AND_NE",
+  "coremltools": "9.0",
+  "compute_devices": [
+    {
+      "type": "NE",
+      "total_core_count": 16
+    },
+    {
+      "type": "GPU"
+    },
+    {
+      "type": "CPU"
+    }
+  ],
+  "peak_rss_mb": 747.3
+}
