@@ -83,8 +83,8 @@ PY=.venv/bin/python bash code/run_checks.sh                         # CPU-only a
 .venv/bin/python code/summarize.py && .venv/bin/python code/make_figure.py
 ```
 
-The 17-tile runs that keep softmax or attention in fp32 off the engine reached a process footprint of 4.8 to
-5.9 GB; the baseline stayed under 0.3 GB.
+The peak process footprint (phys_footprint) in the 17-tile runs was 0.27 GiB for the baseline, 0.75 GiB with
+softmax on the GPU, 4.7 GiB with the attention core on the GPU and 5.7 GiB with softmax on the CPU.
 
 ## Limits
 
