@@ -15,6 +15,11 @@ runs 2 s apart. One SmolVLM2 image is 17 tiles of 512x512, sent as one Core ML b
 
 This is a pilot with one model, one laptop and one run of 10 timings per setting.
 
+**Part 2 - handing the engine's output to the GPU ([handoff/](handoff/README.md)).** A follow-up pilot on one attention
+block tests whether the engine's output can reach the GPU with no copy (it can, through IOSurface-backed Core ML output
+backings) and whether a two-stage pipeline hides the rest (with zero copy, a pipelined engine-then-GPU split took 14 to
+31% less time per image than running the stages one after the other). Apple's public APIs only.
+
 ![Encoder time for each way of computing softmax](figures/fig_softmax_options.png)
 
 ## Results

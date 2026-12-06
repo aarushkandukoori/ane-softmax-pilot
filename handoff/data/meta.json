@@ -1,0 +1,30 @@
+{
+  "tiles": 17,
+  "tokens": 1024,
+  "hidden": 768,
+  "heads": 12,
+  "head_dim": 64,
+  "roll_tokens": 61,
+  "layer": 0,
+  "block_params": 2363904,
+  "s_bytes_fp16_per_tile": 25165824,
+  "v_bytes_fp16_per_tile": 1572864,
+  "o_bytes_fp16_per_tile": 1572864,
+  "x_bytes_fp16_per_tile": 1572864,
+  "ref_o_abs_max": 3.89880633354187,
+  "ref_s0_abs_max": 21.360336303710938,
+  "ref_s0_shape": [
+    1,
+    12,
+    1024,
+    1024
+  ],
+  "ref_v0_shape": [
+    1,
+    12,
+    1024,
+    64
+  ],
+  "inputs_distinct": true,
+  "torch": "2.7.0"
+}

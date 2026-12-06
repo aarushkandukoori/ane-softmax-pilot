@@ -1,0 +1,81 @@
+{
+  "n_ops_non_const": 15,
+  "ops_by_preferred_device": {
+    "NE": 15
+  },
+  "ops_by_type_and_device": {
+    "ios18.cast": {
+      "NE": 3
+    },
+    "ios18.layer_norm": {
+      "NE": 1
+    },
+    "ios18.linear": {
+      "NE": 3
+    },
+    "ios18.matmul": {
+      "NE": 1
+    },
+    "ios18.mul": {
+      "NE": 1
+    },
+    "ios18.reshape": {
+      "NE": 3
+    },
+    "ios18.transpose": {
+      "NE": 3
+    }
+  },
+  "supported_devices_by_type": {
+    "ios18.cast": [
+      "CPU|GPU|NE"
+    ],
+    "ios18.layer_norm": [
+      "CPU|GPU|NE"
+    ],
+    "ios18.linear": [
+      "CPU|GPU|NE"
+    ],
+    "ios18.matmul": [
+      "CPU|GPU|NE"
+    ],
+    "ios18.mul": [
+      "CPU|GPU|NE"
+    ],
+    "ios18.reshape": [
+      "CPU|GPU|NE"
+    ],
+    "ios18.transpose": [
+      "CPU|GPU|NE"
+    ]
+  },
+  "device_switches_in_program_order": 0,
+  "est_cost_share_by_device": {
+    "NE": 1.0
+  },
+  "est_cost_share_by_type": {
+    "ios18.cast": 0.41712072466774985,
+    "ios18.mul": 0.20985936417745557,
+    "ios18.matmul": 0.13904024155591665,
+    "ios18.linear": 0.09815686929566869,
+    "ios18.transpose": 0.0740269016577221,
+    "ios18.reshape": 0.04634698291705189,
+    "ios18.layer_norm": 0.015448915728435183
+  },
+  "model": "blk_stageA_fp32io",
+  "units": "ALL",
+  "coremltools": "9.0",
+  "compute_devices": [
+    {
+      "type": "NE",
+      "total_core_count": 16
+    },
+    {
+      "type": "GPU"
+    },
+    {
+      "type": "CPU"
+    }
+  ],
+  "peak_rss_mb": 346.0
+}

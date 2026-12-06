@@ -1,0 +1,25 @@
+{
+  "name": "blk_full",
+  "description": "whole block: scores, softmax, P V (fp16 in and out)",
+  "coremltools": "9.0",
+  "torch": "2.7.0",
+  "input_dtype": "float16",
+  "output_dtype": "float16",
+  "outputs": [
+    "o"
+  ],
+  "deployment_target": "macOS15",
+  "convert_to": "mlprogram",
+  "seconds": 0.4,
+  "mlpackage_mb": 3.6,
+  "mil_op_counts": {
+    "const": 22,
+    "linear": 3,
+    "reshape": 3,
+    "transpose": 3,
+    "matmul": 2,
+    "layer_norm": 1,
+    "mul": 1,
+    "softmax": 1
+  }
+}

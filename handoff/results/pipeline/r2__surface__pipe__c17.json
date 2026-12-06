@@ -1,0 +1,206 @@
+{
+  "backing_check" : {
+    "s_data_pointer_is_metal_buffer" : true,
+    "s_pixel_buffer_is_ours" : true,
+    "s_returned_object_is_backing" : true,
+    "v_pixel_buffer_is_ours" : true,
+    "v_returned_object_is_backing" : true
+  },
+  "check" : {
+    "all_finite" : true,
+    "max_abs_diff" : 0.0065636634826660156,
+    "tiles_checked" : 34,
+    "worst_cosine" : 0.99999889205500714,
+    "worst_rel_l2" : 0.0014928333514436704
+  },
+  "chunk" : 17,
+  "compute_units" : "CPU_AND_NE",
+  "footprint_after_setup_mib" : 111.14133453369141,
+  "footprint_max_mib" : 1140.2040176391602,
+  "gap_s" : 0,
+  "graph_compile_ms" : 3.093,
+  "iterations" : [
+    {
+      "ane_cpu_ms" : 11.362,
+      "ane_ms" : 212.53158099999999,
+      "copy_ms" : 0.062664999999999998,
+      "cpu_ms" : 13.552,
+      "encode_ms" : 1.2519579999999999,
+      "gpu_calls" : 4,
+      "gpu_exec_ms" : 11.075708083808422,
+      "gpu_wait_ms" : 35.127457999999997,
+      "wall_ms" : 249.005416
+    },
+    {
+      "ane_cpu_ms" : 10.775,
+      "ane_ms" : 118.636959,
+      "copy_ms" : 0.065544000000000005,
+      "cpu_ms" : 13.279,
+      "encode_ms" : 1.29375,
+      "gpu_calls" : 4,
+      "gpu_exec_ms" : 10.070167016237974,
+      "gpu_wait_ms" : 65.559042000000005,
+      "wall_ms" : 185.58658399999999
+    },
+    {
+      "ane_cpu_ms" : 12.875999999999999,
+      "ane_ms" : 122.634333,
+      "copy_ms" : 0.066420000000000007,
+      "cpu_ms" : 15.741,
+      "encode_ms" : 1.4922089999999999,
+      "gpu_calls" : 4,
+      "gpu_exec_ms" : 10.875833453610539,
+      "gpu_wait_ms" : 69.156458000000001,
+      "wall_ms" : 193.386291
+    },
+    {
+      "ane_cpu_ms" : 17.161000000000001,
+      "ane_ms" : 126.50917099999999,
+      "copy_ms" : 0.22150400000000001,
+      "cpu_ms" : 20.619,
+      "encode_ms" : 1.7356670000000001,
+      "gpu_calls" : 4,
+      "gpu_exec_ms" : 10.206916369497776,
+      "gpu_wait_ms" : 66.159291999999994,
+      "wall_ms" : 194.71362500000001
+    },
+    {
+      "ane_cpu_ms" : 11.523,
+      "ane_ms" : 230.81075000000001,
+      "copy_ms" : 0.063042000000000001,
+      "cpu_ms" : 13.628,
+      "encode_ms" : 1.2352080000000001,
+      "gpu_calls" : 4,
+      "gpu_exec_ms" : 14.73741652444005,
+      "gpu_wait_ms" : 28.134708,
+      "wall_ms" : 260.27670899999998
+    },
+    {
+      "ane_cpu_ms" : 11.141,
+      "ane_ms" : 217.27862300000001,
+      "copy_ms" : 0.064296000000000006,
+      "cpu_ms" : 13.166,
+      "encode_ms" : 1.1822079999999999,
+      "gpu_calls" : 4,
+      "gpu_exec_ms" : 13.463958166539669,
+      "gpu_wait_ms" : 30.419250000000002,
+      "wall_ms" : 248.98166699999999
+    },
+    {
+      "ane_cpu_ms" : 10.837,
+      "ane_ms" : 117.344582,
+      "copy_ms" : 0.060121000000000001,
+      "cpu_ms" : 13.372999999999999,
+      "encode_ms" : 1.33796,
+      "gpu_calls" : 4,
+      "gpu_exec_ms" : 10.319666704162955,
+      "gpu_wait_ms" : 63.591999000000001,
+      "wall_ms" : 182.36600000000001
+    },
+    {
+      "ane_cpu_ms" : 11.297000000000001,
+      "ane_ms" : 122.37058500000001,
+      "copy_ms" : 0.061712000000000003,
+      "cpu_ms" : 13.795999999999999,
+      "encode_ms" : 1.339958,
+      "gpu_calls" : 4,
+      "gpu_exec_ms" : 10.395499877631664,
+      "gpu_wait_ms" : 67.654042000000004,
+      "wall_ms" : 191.45766699999999
+    },
+    {
+      "ane_cpu_ms" : 11.242000000000001,
+      "ane_ms" : 120.120918,
+      "copy_ms" : 0.062454999999999997,
+      "cpu_ms" : 13.728999999999999,
+      "encode_ms" : 1.344249,
+      "gpu_calls" : 4,
+      "gpu_exec_ms" : 9.8499166779220104,
+      "gpu_wait_ms" : 63.524707999999997,
+      "wall_ms" : 185.0855
+    },
+    {
+      "ane_cpu_ms" : 10.667,
+      "ane_ms" : 194.93696,
+      "copy_ms" : 0.058290000000000002,
+      "cpu_ms" : 12.551,
+      "encode_ms" : 1.1266240000000001,
+      "gpu_calls" : 4,
+      "gpu_exec_ms" : 13.509916374459863,
+      "gpu_wait_ms" : 34.157457999999998,
+      "wall_ms" : 230.30808300000001
+    },
+    {
+      "ane_cpu_ms" : 11.188000000000001,
+      "ane_ms" : 188.39334099999999,
+      "copy_ms" : 0.060371000000000001,
+      "cpu_ms" : 13.295999999999999,
+      "encode_ms" : 1.180666,
+      "gpu_calls" : 4,
+      "gpu_exec_ms" : 13.138708425685763,
+      "gpu_wait_ms" : 50.420040999999998,
+      "wall_ms" : 240.084958
+    },
+    {
+      "ane_cpu_ms" : 18.236000000000001,
+      "ane_ms" : 135.13983300000001,
+      "copy_ms" : 0.25295600000000001,
+      "cpu_ms" : 21.962,
+      "encode_ms" : 1.8309169999999999,
+      "gpu_calls" : 4,
+      "gpu_exec_ms" : 10.081541491672397,
+      "gpu_wait_ms" : 65.272125000000003,
+      "wall_ms" : 202.602833
+    },
+    {
+      "ane_cpu_ms" : 11.651999999999999,
+      "ane_ms" : 121.50366699999999,
+      "copy_ms" : 0.066663,
+      "cpu_ms" : 14.260999999999999,
+      "encode_ms" : 1.4080410000000001,
+      "gpu_calls" : 4,
+      "gpu_exec_ms" : 10.593666462227702,
+      "gpu_wait_ms" : 62.170042000000002,
+      "wall_ms" : 185.18437499999999
+    },
+    {
+      "ane_cpu_ms" : 10.803000000000001,
+      "ane_ms" : 120.980873,
+      "copy_ms" : 0.054962999999999998,
+      "cpu_ms" : 13.183999999999999,
+      "encode_ms" : 1.2820830000000001,
+      "gpu_calls" : 4,
+      "gpu_exec_ms" : 9.5899160951375961,
+      "gpu_wait_ms" : 58.341416000000002,
+      "wall_ms" : 180.690834
+    },
+    {
+      "ane_cpu_ms" : 11.132,
+      "ane_ms" : 118.35687799999999,
+      "copy_ms" : 0.057916000000000002,
+      "cpu_ms" : 13.489000000000001,
+      "encode_ms" : 1.2992090000000001,
+      "gpu_calls" : 4,
+      "gpu_exec_ms" : 10.688541457056999,
+      "gpu_wait_ms" : 67.986333999999999,
+      "wall_ms" : 187.72979100000001
+    }
+  ],
+  "iters" : 15,
+  "load_ms" : 12.535667,
+  "median_wall_ms" : 193.386291,
+  "median_wall_ms_per_tile" : 2.843916044117647,
+  "mode" : "surface",
+  "model" : "blk_stageA",
+  "os" : "Version 26.5.2 (Build 25F84)",
+  "schedule" : "pipe",
+  "seed_check" : {
+    "calls" : 204,
+    "s_seed_changed_calls" : 203,
+    "v_seed_changed_calls" : 0,
+    "what" : "IOSurfaceGetSeed before and after each warm-up predict; the seed goes up when the surface is locked for writing"
+  },
+  "started_unix" : 1796594546.726491,
+  "tiles" : 68,
+  "warmup" : 3
+}

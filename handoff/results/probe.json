@@ -1,0 +1,54 @@
+{
+  "gpu" : "Apple M4",
+  "iosurface_bytes_per_row_alignment" : 128,
+  "iosurface_max_height" : 16384,
+  "iosurface_max_width" : 16384,
+  "layouts" : [
+    {
+      "base_page_aligned" : true,
+      "bytes_per_row" : 2048,
+      "iosurface_alloc_size" : 25165888,
+      "metal_buffer_contents_is_surface_base" : true,
+      "metal_buffer_no_copy_ok" : true,
+      "multiarray_dtype_float16" : true,
+      "multiarray_shape" : [
+        1,
+        12,
+        1024,
+        1024
+      ],
+      "multiarray_strides" : [
+        12582912,
+        1048576,
+        1024,
+        1
+      ],
+      "pixel_buffer" : "1024x12288 OneComponent16Half"
+    },
+    {
+      "base_page_aligned" : true,
+      "bytes_per_row" : 128,
+      "iosurface_alloc_size" : 1572928,
+      "metal_buffer_contents_is_surface_base" : true,
+      "metal_buffer_no_copy_ok" : true,
+      "multiarray_dtype_float16" : true,
+      "multiarray_shape" : [
+        1,
+        12,
+        1024,
+        64
+      ],
+      "multiarray_strides" : [
+        786432,
+        65536,
+        64,
+        1
+      ],
+      "pixel_buffer" : "64x12288 OneComponent16Half"
+    }
+  ],
+  "os" : "Version 26.5.2 (Build 25F84)",
+  "page_size" : 16384,
+  "recommended_max_working_set_mib" : 18186.25,
+  "unified_memory" : true
+}

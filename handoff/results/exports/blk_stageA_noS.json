@@ -1,0 +1,26 @@
+{
+  "name": "blk_stageA_noS",
+  "description": "stage A with S reduced to its row max inside the model (fp16 in and out)",
+  "coremltools": "9.0",
+  "torch": "2.7.0",
+  "input_dtype": "float16",
+  "output_dtype": "float16",
+  "outputs": [
+    "m",
+    "v"
+  ],
+  "deployment_target": "macOS15",
+  "convert_to": "mlprogram",
+  "seconds": 0.4,
+  "mlpackage_mb": 3.6,
+  "mil_op_counts": {
+    "const": 21,
+    "linear": 3,
+    "reshape": 3,
+    "transpose": 3,
+    "layer_norm": 1,
+    "matmul": 1,
+    "mul": 1,
+    "reduce_max": 1
+  }
+}

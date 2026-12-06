@@ -1,0 +1,8 @@
+{"round": 1, "mode": "stageA", "aned_cpu_before": "5:33.77", "aned_cpu_after": "5:33.77", "predicts": 595}
+{"round": 1, "mode": "noS", "aned_cpu_before": "5:33.77", "aned_cpu_after": "5:33.81", "predicts": 595}
+{"round": 1, "mode": "surfaceA", "aned_cpu_before": "5:33.81", "aned_cpu_after": "5:33.84", "predicts": 595}
+{"round": 1, "mode": "plainA", "aned_cpu_before": "5:33.84", "aned_cpu_after": "5:33.87", "predicts": 595}
+{"round": 2, "mode": "stageA", "aned_cpu_before": "5:33.87", "aned_cpu_after": "5:33.87", "predicts": 595}
+{"round": 2, "mode": "noS", "aned_cpu_before": "5:33.87", "aned_cpu_after": "5:33.89", "predicts": 595}
+{"round": 2, "mode": "surfaceA", "aned_cpu_before": "5:33.89", "aned_cpu_after": "5:33.89", "predicts": 595}
+{"round": 2, "mode": "plainA", "aned_cpu_before": "5:33.89", "aned_cpu_after": "5:33.89", "predicts": 595}

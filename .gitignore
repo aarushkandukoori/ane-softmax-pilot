@@ -7,3 +7,7 @@ results/outputs/
 __pycache__/
 *.mlpackage
 *.npz
+
+# hand-off pilot: test tiles and reference (rebuilt by export_block.py), compiled test tool
+handoff/data/*.bin
+handoff/handoff

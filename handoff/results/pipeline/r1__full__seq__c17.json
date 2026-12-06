@@ -1,0 +1,192 @@
+{
+  "check" : {
+    "all_finite" : true,
+    "max_abs_diff" : 0.0094022750854492188,
+    "tiles_checked" : 17,
+    "worst_cosine" : 0.99999213292356903,
+    "worst_rel_l2" : 0.0039721227258740594
+  },
+  "chunk" : 17,
+  "compute_units" : "CPU_AND_NE",
+  "footprint_after_setup_mib" : 108.84436798095703,
+  "footprint_max_mib" : 166.89128875732422,
+  "gap_s" : 0,
+  "iterations" : [
+    {
+      "ane_cpu_ms" : 14.106999999999999,
+      "ane_ms" : 234.75987499999999,
+      "copy_ms" : 0,
+      "cpu_ms" : 14.256,
+      "encode_ms" : 0,
+      "gpu_calls" : 0,
+      "gpu_exec_ms" : 0,
+      "gpu_wait_ms" : 0,
+      "wall_ms" : 234.910709
+    },
+    {
+      "ane_cpu_ms" : 14.292,
+      "ane_ms" : 242.81825000000001,
+      "copy_ms" : 0,
+      "cpu_ms" : 14.446999999999999,
+      "encode_ms" : 0,
+      "gpu_calls" : 0,
+      "gpu_exec_ms" : 0,
+      "gpu_wait_ms" : 0,
+      "wall_ms" : 242.973333
+    },
+    {
+      "ane_cpu_ms" : 13.885,
+      "ane_ms" : 236.60033300000001,
+      "copy_ms" : 0,
+      "cpu_ms" : 14.042,
+      "encode_ms" : 0,
+      "gpu_calls" : 0,
+      "gpu_exec_ms" : 0,
+      "gpu_wait_ms" : 0,
+      "wall_ms" : 236.76162500000001
+    },
+    {
+      "ane_cpu_ms" : 14.029999999999999,
+      "ane_ms" : 237.445876,
+      "copy_ms" : 0,
+      "cpu_ms" : 14.185,
+      "encode_ms" : 0,
+      "gpu_calls" : 0,
+      "gpu_exec_ms" : 0,
+      "gpu_wait_ms" : 0,
+      "wall_ms" : 237.600875
+    },
+    {
+      "ane_cpu_ms" : 17.779,
+      "ane_ms" : 237.79108400000001,
+      "copy_ms" : 0,
+      "cpu_ms" : 17.989000000000001,
+      "encode_ms" : 0,
+      "gpu_calls" : 0,
+      "gpu_exec_ms" : 0,
+      "gpu_wait_ms" : 0,
+      "wall_ms" : 238.0025
+    },
+    {
+      "ane_cpu_ms" : 19.373000000000001,
+      "ane_ms" : 236.30070900000001,
+      "copy_ms" : 0,
+      "cpu_ms" : 19.536999999999999,
+      "encode_ms" : 0,
+      "gpu_calls" : 0,
+      "gpu_exec_ms" : 0,
+      "gpu_wait_ms" : 0,
+      "wall_ms" : 236.466791
+    },
+    {
+      "ane_cpu_ms" : 15.659000000000001,
+      "ane_ms" : 234.61504299999999,
+      "copy_ms" : 0,
+      "cpu_ms" : 15.829000000000001,
+      "encode_ms" : 0,
+      "gpu_calls" : 0,
+      "gpu_exec_ms" : 0,
+      "gpu_wait_ms" : 0,
+      "wall_ms" : 234.774125
+    },
+    {
+      "ane_cpu_ms" : 15.214,
+      "ane_ms" : 239.74645799999999,
+      "copy_ms" : 0,
+      "cpu_ms" : 15.371,
+      "encode_ms" : 0,
+      "gpu_calls" : 0,
+      "gpu_exec_ms" : 0,
+      "gpu_wait_ms" : 0,
+      "wall_ms" : 239.90633399999999
+    },
+    {
+      "ane_cpu_ms" : 14.036,
+      "ane_ms" : 239.1165,
+      "copy_ms" : 0,
+      "cpu_ms" : 14.201000000000001,
+      "encode_ms" : 0,
+      "gpu_calls" : 0,
+      "gpu_exec_ms" : 0,
+      "gpu_wait_ms" : 0,
+      "wall_ms" : 239.27933300000001
+    },
+    {
+      "ane_cpu_ms" : 15.917,
+      "ane_ms" : 239.64866699999999,
+      "copy_ms" : 0,
+      "cpu_ms" : 16.093,
+      "encode_ms" : 0,
+      "gpu_calls" : 0,
+      "gpu_exec_ms" : 0,
+      "gpu_wait_ms" : 0,
+      "wall_ms" : 239.8075
+    },
+    {
+      "ane_cpu_ms" : 13.92,
+      "ane_ms" : 239.87370799999999,
+      "copy_ms" : 0,
+      "cpu_ms" : 14.077,
+      "encode_ms" : 0,
+      "gpu_calls" : 0,
+      "gpu_exec_ms" : 0,
+      "gpu_wait_ms" : 0,
+      "wall_ms" : 240.02587500000001
+    },
+    {
+      "ane_cpu_ms" : 13.425000000000001,
+      "ane_ms" : 241.78200000000001,
+      "copy_ms" : 0,
+      "cpu_ms" : 13.574999999999999,
+      "encode_ms" : 0,
+      "gpu_calls" : 0,
+      "gpu_exec_ms" : 0,
+      "gpu_wait_ms" : 0,
+      "wall_ms" : 241.93112500000001
+    },
+    {
+      "ane_cpu_ms" : 13.430999999999999,
+      "ane_ms" : 240.704083,
+      "copy_ms" : 0,
+      "cpu_ms" : 13.582000000000001,
+      "encode_ms" : 0,
+      "gpu_calls" : 0,
+      "gpu_exec_ms" : 0,
+      "gpu_wait_ms" : 0,
+      "wall_ms" : 240.856458
+    },
+    {
+      "ane_cpu_ms" : 17.859999999999999,
+      "ane_ms" : 239.061083,
+      "copy_ms" : 0,
+      "cpu_ms" : 18.015999999999998,
+      "encode_ms" : 0,
+      "gpu_calls" : 0,
+      "gpu_exec_ms" : 0,
+      "gpu_wait_ms" : 0,
+      "wall_ms" : 239.21924999999999
+    },
+    {
+      "ane_cpu_ms" : 15.855,
+      "ane_ms" : 236.341083,
+      "copy_ms" : 0,
+      "cpu_ms" : 16.004999999999999,
+      "encode_ms" : 0,
+      "gpu_calls" : 0,
+      "gpu_exec_ms" : 0,
+      "gpu_wait_ms" : 0,
+      "wall_ms" : 236.492583
+    }
+  ],
+  "iters" : 15,
+  "load_ms" : 13.154208000000001,
+  "median_wall_ms" : 239.21924999999999,
+  "median_wall_ms_per_tile" : 3.5179301470588236,
+  "mode" : "full",
+  "model" : "blk_full",
+  "os" : "Version 26.5.2 (Build 25F84)",
+  "schedule" : "seq",
+  "started_unix" : 1796594520.396692,
+  "tiles" : 68,
+  "warmup" : 3
+}
