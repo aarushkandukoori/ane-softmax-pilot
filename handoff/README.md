@@ -168,7 +168,9 @@ The largest process footprint in any run was 1.2 GiB.
   pipeline test.
 - Core ML's internal data movement was inferred from timing and CPU time, not traced (no Instruments).
 - Not traced either: why the GPU took longer after zero copy than after the app copy at one tile per call (4.7
-  against 2.6 ms), and why the IOSurface seed of S, but not of V, changed on almost every predict.
+  against 2.6 ms), and why the IOSurface seed of S changed on almost every warm-up predict (4434 of 4464, read
+  before and after each one), and that of V only in the one-tile runs without the pipeline (`seed_check` in each run
+  file).
 - No energy measurement and no iPhone run.
 
 ## References
