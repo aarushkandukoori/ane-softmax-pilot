@@ -84,15 +84,16 @@ A pass here is one call: either one tile, or 17 tiles (one image).
   reads the same memory with `makeBuffer(bytesNoCopy:)` on the surface's base address. Conditions - fp16 outputs
   (pixel format `OneComponent16Half`), the tensor laid out as a 2D image whose width is its last dimension (S as 1024
   x 12288; IOSurface reports 16384 as its largest side), rows aligned to 128 bytes, a page-aligned base address.
-- **Into ordinary memory, Core ML still copies.** With a plain Metal buffer as the backing, predict takes about 0.69
+- **Into ordinary memory, Core ML seems to copy.** With a plain Metal buffer as the backing, predict takes about 0.69
   ms longer per tile, almost all of it extra CPU time in the app's own process, about what the app's own copy of the
   same 25.5 MiB takes (0.63 to 0.74 ms). With the IOSurface backing, predict takes only 0.06 ms longer than with Core
   ML's own outputs, with no extra CPU time. This fits Apple's advice to use IOSurface-backed buffers so Core ML can
   move data between compute units without copies (WWDC22 session 10027). Inferred from timing; Core ML's internals
   were not traced.
 - **Zero copy saves 14.6% against the fp16 copy and 35.3% against the fp32 copy** at 17 tiles per call, and is 5%
-  faster than the engine alone there. At 1 to 4 tiles per call it loses to the engine alone: one GPU call costs about
-  2.1 ms on top of about 1.6 ms per tile (line fit, `A_gpu_call_fit` in `results/summary.json`).
+  faster than the engine alone there. At 1 to 4 tiles per call it loses to the engine alone. In this test one GPU call
+  took about 2.1 ms on top of about 1.6 ms per tile (line fit, `A_gpu_call_fit` in `results/summary.json`); in the
+  pipeline test's one-stage-after-the-other runs that fixed part was under 1 ms (`results/call_cost_fits.json`).
 - **Handing S out costs the engine nothing extra** (1.36 against 1.35 ms per tile). S is about 12 times the 2 MB
   on-chip working set that Bryngelson's guide measured on the M1 (Sec. 9.2), so it likely goes through memory either
   way.
@@ -107,8 +108,11 @@ A pass here is one call: either one tile, or 17 tiles (one image).
   and at 8 and 17 tiles per chunk in the pipeline test in both rounds (at 4, level with the zero-copy pipeline: 51.1
   against 51.8 ms). It used 1.43 ms of CPU time per tile at 17 tiles per call, against 0.22 ms for the whole zero-copy
   path, so it may copy or convert between the units. How it schedules them is not visible through public APIs.
+  Its fixed cost per call was about 2 ms above the engine alone's in both tests (line fits of time per call against
+  tiles per call: 2.3 to 2.6 ms against 0.3 to 0.8 ms, `results/call_cost_fits.json`), while its CPU time per tile
+  stayed at 1.2 to 1.6 ms at every batch size. That fixed cost is what a big batch spreads out.
 - **Idle time undoes the split.** With 2 s of idle time before each pass, zero copy at 17 tiles per call takes 117.9
-  ms per image against 66.8 ms on the engine alone.
+  ms per image against 66.8 ms on the engine alone (one call at a time; the pipeline was not run with idle time).
 
 ## What the public APIs do not allow
 
@@ -130,7 +134,8 @@ A pass here is one call: either one tile, or 17 tiles (one image).
 - `code/compute_plan.py` where Core ML places each op, from `MLComputePlan`
 - `code/run_handoff.sh` one call at a time, `code/run_pipeline.sh` the stream of 4 images, `code/run_gaps.sh` with 2 s
   idle gaps, `code/run_control.sh` the control runs
-- `code/summarize.py`, `code/make_figure.py` the summary and the figure
+- `code/summarize.py`, `code/make_figure.py` the summary and the figure; `code/fit_call_cost.py` the fixed cost per
+  call in both tests (`results/call_cost_fits.json`)
 - `results/` every run (`handoff/`, `pipeline/`, `gaps/`, `control/`), placements (`compute_plan/`), exports
   (`exports/`), buffer layouts (`probe.json`), `summary.json` and `summary.csv`; `data/meta.json` describes the test
   tiles
@@ -158,7 +163,7 @@ bash code/run_handoff.sh
 bash code/run_pipeline.sh
 bash code/run_gaps.sh
 PY=../.venv/bin/python bash code/run_control.sh
-python3 code/summarize.py && ../.venv/bin/python code/make_figure.py
+python3 code/summarize.py && python3 code/fit_call_cost.py && ../.venv/bin/python code/make_figure.py
 ```
 
 The largest process footprint in any run was 1.2 GiB.
