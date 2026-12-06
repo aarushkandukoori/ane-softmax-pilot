@@ -2,9 +2,8 @@
 
 The first part of this repository found that moving softmax or the attention core from the Apple Neural Engine (ANE)
 to the GPU through Core ML paid off with all 17 tiles of an image in one call, but not with one tile per call. This
-part tests two ways to cut or hide the cost of moving data
-between the two units, with Apple's public APIs only (Core ML, CoreVideo and IOSurface, Metal, MPSGraph; no private
-interface):
+part tests two ways to cut or hide the cost of moving data between the two units, with Apple's public APIs only (Core
+ML, CoreVideo and IOSurface, Metal, MPSGraph; no private interface):
 
 1. **Zero-copy hand-off.** Core ML writes the engine's output into memory the GPU reads in place.
 2. **A two-stage pipeline.** The engine works on the next chunk of tiles while the GPU finishes the current one.
@@ -12,11 +11,12 @@ interface):
 Setup - one attention block of the SmolVLM2-500M vision encoder (layer 0, real weights), one 512x512 tile = 1024
 tokens, 12 heads, cut in two. Stage A is a Core ML model on the engine (MLComputePlan puts all 12 of its ops there):
 layer norm, Q, K, V and the scores S = QK^T/8. Stage B is an MPSGraph on the GPU: softmax(S) V in fp32. S is 24 MiB
-per tile in fp16, V is 1.5 MiB. Inputs rotate through 17 different tiles (one SmolVLM2 image). In every run that computes
-the whole block, the outputs still in the output buffers after the last pass (every tile of the call in the hand-off
-test, the last one or two chunks in the pipeline test) are checked against an fp32 PyTorch reference: worst cosine
-similarity 0.999999 on every path with a GPU stage, 0.999992 for the engine-only model. Machine - Apple M4 MacBook Pro (10-core GPU, 24 GB), macOS 26.5.2, Swift 6.2, coremltools 9.0. Unless noted,
-runs are back to back with 5 warm-up and 30 measured passes, one process per setting, and the tables give medians.
+per tile in fp16, V is 1.5 MiB. Inputs rotate through 17 different tiles (one SmolVLM2 image). In every run that
+computes the whole block, the outputs still in the output buffers after the last pass (every tile of the call in the
+hand-off test, the last one or two chunks in the pipeline test) are checked against an fp32 PyTorch reference: worst
+cosine similarity 0.999999 on every path with a GPU stage, 0.999992 for the engine-only model. Machine - Apple M4
+MacBook Pro (10-core GPU, 24 GB), macOS 26.5.2, Swift 6.2, coremltools 9.0. Unless noted, runs are back to back with 5
+warm-up and 30 measured passes, one process per setting, and the tables give medians.
 
 This is a pilot with one block and one laptop (shared with other jobs while it ran), and two rounds for the pipeline
 test.
@@ -81,32 +81,32 @@ A pass here is one call: either one tile, or 17 tiles (one image).
 
 - **Zero copy works with public calls, through IOSurface only.** Core ML writes the engine's output into a pixel
   buffer wrapped by `MLMultiArray(pixelBuffer:shape:)` and passed in `MLPredictionOptions.outputBackings`, and Metal
-  reads the same memory with `makeBuffer(bytesNoCopy:)` on the surface's base address. Conditions - fp16 outputs (pixel
-  format `OneComponent16Half`), the tensor laid out as a 2D image whose width is its last dimension (S as 1024 x
-  12288; IOSurface reports 16384 as its largest side), rows aligned to 128 bytes, a page-aligned base address.
-- **Into ordinary memory, Core ML still copies.** With a plain Metal buffer as the backing, predict takes about
-  0.69 ms longer per tile, almost all of it extra CPU time in the app's own process, about what the app's own copy of
-  the same 25.5 MiB takes (0.63 to 0.74 ms). With the IOSurface backing, predict takes only 0.06 ms longer than with Core
-  ML's own outputs, with no extra CPU time. This fits Apple's advice to use IOSurface-backed buffers so Core ML can move data between compute units
-  without copies (WWDC22 session 10027). Inferred from timing; Core ML's internals were not traced.
+  reads the same memory with `makeBuffer(bytesNoCopy:)` on the surface's base address. Conditions - fp16 outputs
+  (pixel format `OneComponent16Half`), the tensor laid out as a 2D image whose width is its last dimension (S as 1024
+  x 12288; IOSurface reports 16384 as its largest side), rows aligned to 128 bytes, a page-aligned base address.
+- **Into ordinary memory, Core ML still copies.** With a plain Metal buffer as the backing, predict takes about 0.69
+  ms longer per tile, almost all of it extra CPU time in the app's own process, about what the app's own copy of the
+  same 25.5 MiB takes (0.63 to 0.74 ms). With the IOSurface backing, predict takes only 0.06 ms longer than with Core
+  ML's own outputs, with no extra CPU time. This fits Apple's advice to use IOSurface-backed buffers so Core ML can
+  move data between compute units without copies (WWDC22 session 10027). Inferred from timing; Core ML's internals
+  were not traced.
 - **Zero copy saves 14.6% against the fp16 copy and 35.3% against the fp32 copy** at 17 tiles per call, and is 5%
-  faster than the engine alone there. At 1 to 4 tiles per call it loses to the engine alone: one GPU call costs
-  about 2.1 ms on top of about 1.6 ms per tile (line fit, `A_gpu_call_fit` in `results/summary.json`).
+  faster than the engine alone there. At 1 to 4 tiles per call it loses to the engine alone: one GPU call costs about
+  2.1 ms on top of about 1.6 ms per tile (line fit, `A_gpu_call_fit` in `results/summary.json`).
 - **Handing S out costs the engine nothing extra** (1.36 against 1.35 ms per tile). S is about 12 times the 2 MB
   on-chip working set that Bryngelson's guide measured on the M1 (Sec. 9.2), so it likely goes through memory either
   way.
 - **With zero copy, the pipeline pays at every chunk size**: 14 to 31% less time per image than one stage after the
   other, and faster than the engine alone even at one tile per GPU call (48.6 against 65.4 ms). It beat its
-  one-after-the-other version in every round at every chunk size, and the engine alone in 9 of 10 (not at 17 tiles
-  per chunk in round 1).
+  one-after-the-other version in every round at every chunk size, and the engine alone in 9 of 10 (not at 17 tiles per
+  chunk in round 1).
 - **With an app copy, the pipeline hardly pays.** While the GPU runs, the app's copy takes 1.42 to 2.18 ms per tile
   instead of 0.62 to 0.84, and the engine's predict slows too. The units seem to compete for memory bandwidth (not
   measured).
-- **Core ML's own split is still the fastest with enough tiles per call**: from 2 tiles per call in the hand-off
-  test, and at 8 and 17 tiles per chunk in the pipeline test in both rounds (at 4, level with the zero-copy pipeline:
-  51.1 against 51.8 ms). It used 1.43 ms of CPU time per tile at 17 tiles per call, against 0.22 ms for the whole
-  zero-copy path, so it may copy or convert between the units. How it schedules them is not visible through public
-  APIs.
+- **Core ML's own split is still the fastest with enough tiles per call**: from 2 tiles per call in the hand-off test,
+  and at 8 and 17 tiles per chunk in the pipeline test in both rounds (at 4, level with the zero-copy pipeline: 51.1
+  against 51.8 ms). It used 1.43 ms of CPU time per tile at 17 tiles per call, against 0.22 ms for the whole zero-copy
+  path, so it may copy or convert between the units. How it schedules them is not visible through public APIs.
 - **Idle time undoes the split.** With 2 s of idle time before each pass, zero copy at 17 tiles per call takes 117.9
   ms per image against 66.8 ms on the engine alone.
 
@@ -119,20 +119,21 @@ A pass here is one call: either one tile, or 17 tiles (one image).
 - Choosing the unit of a single op. Compute units are set per model.
 - A GPU that waits on the engine. Predict returns to the CPU, and none of the Core ML calls used here signals a Metal
   event, so the CPU starts every GPU step.
-- Keeping S on chip, or seeing what Core ML moves. There is no public counter for it; the Core ML template in
-  Instruments shows copies in its Data lane, but it was not used here.
+- Keeping S on chip, or measuring what Core ML moves. Core ML's API gives no byte counts for it; the Core ML template
+  in Instruments shows Core ML's data copies and conversions as events in its Data lane (WWDC22 session 10027), but it
+  was not used here.
 
 ## Layout
 
 - `code/handoff.swift` the test tool (Core ML, IOSurface, Metal, MPSGraph): `probe`, `compile`, `run`
 - `code/export_block.py` exports the block in five forms and writes the test tiles and the fp32 reference
 - `code/compute_plan.py` where Core ML places each op, from `MLComputePlan`
-- `code/run_handoff.sh` one call at a time, `code/run_pipeline.sh` the stream of 4 images, `code/run_gaps.sh` with
-  2 s idle gaps, `code/run_control.sh` the control runs
+- `code/run_handoff.sh` one call at a time, `code/run_pipeline.sh` the stream of 4 images, `code/run_gaps.sh` with 2 s
+  idle gaps, `code/run_control.sh` the control runs
 - `code/summarize.py`, `code/make_figure.py` the summary and the figure
 - `results/` every run (`handoff/`, `pipeline/`, `gaps/`, `control/`), placements (`compute_plan/`), exports
-  (`exports/`), buffer layouts (`probe.json`), `summary.json` and `summary.csv`; `data/meta.json` describes the
-  test tiles
+  (`exports/`), buffer layouts (`probe.json`), `summary.json` and `summary.csv`; `data/meta.json` describes the test
+  tiles
 
 The runs used builds of `code/handoff.swift`; the control modes (`surfaceA`, `plainA`, `noS`, `--single`) were added
 after the other runs, without changing the other modes.
@@ -167,10 +168,9 @@ The largest process footprint in any run was 1.2 GiB.
 - One attention block, not the whole encoder; one laptop, shared with other jobs while it ran; two rounds for the
   pipeline test.
 - Core ML's internal data movement was inferred from timing and CPU time, not traced (no Instruments).
-- Not traced either: why the GPU took longer after zero copy than after the app copy at one tile per call (4.7
-  against 2.6 ms), and why the IOSurface seed of S changed on almost every warm-up predict (4434 of 4464, read
-  before and after each one), and that of V only in the one-tile runs without the pipeline (`seed_check` in each run
-  file).
+- Not traced either: why the GPU took longer after zero copy than after the app copy at one tile per call (4.7 against
+  2.6 ms), and why the IOSurface seed of S changed on almost every warm-up predict (4434 of 4464, read before and
+  after each one), and that of V only in the one-tile runs without the pipeline (`seed_check` in each run file).
 - No energy measurement and no iPhone run.
 
 ## References
