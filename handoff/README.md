@@ -111,8 +111,9 @@ A pass here is one call: either one tile, or 17 tiles (one image).
   Its fixed cost per call was about 2 ms above the engine alone's in both tests (line fits of time per call against
   tiles per call: 2.3 to 2.6 ms against 0.3 to 0.8 ms, `results/call_cost_fits.json`), while its CPU time per tile
   stayed at 1.2 to 1.6 ms at every batch size. That fixed cost is what a big batch spreads out.
-- **Idle time undoes the split.** With 2 s of idle time before each pass, zero copy at 17 tiles per call takes 117.9
+- **Idle time undoes zero copy.** With 2 s of idle time before each pass, zero copy at 17 tiles per call takes 117.9
   ms per image against 66.8 ms on the engine alone (one call at a time; the pipeline was not run with idle time).
+  Core ML's own split still beat the engine alone this way (58.1 ms).
 
 ## What the public APIs do not allow
 
